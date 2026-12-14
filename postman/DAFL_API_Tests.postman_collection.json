@@ -1,0 +1,914 @@
+{
+  "info": {
+    "_postman_id": "0339137b-d05a-4cdf-bf93-1b4200d2c833",
+    "name": "DAFL API - Test Tu Dong",
+    "description": "Bo test API tu dong cho he thong DAFL (shop :3000, admin :3001, backend :5000).\n\nCACH CHAY:\n1. Backend phai dang chay: cd C:\\Users\\Acer\\DAFL roi docker compose up -d, doi 1 phut.\n2. Postman -> Import -> chon file nay.\n3. Bam Run (Collection Runner) -> Run. Postman tu chay tuan tu 26 request,\n   tu luu token, productId, cartItemId, orderId giua cac buoc.\n4. Ket qua PASS/FAIL hien tung request; moi request deu kiem tra thoi gian\n   phan hoi < 1000ms (Quality Gate hieu nang).\n\nLUU Y: request 'POST Dat hang COD' tao 1 don hang THAT trong DB, roi request\ncuoi cung 'POST Huy don hang vua dat' se huy no. Tai khoan dung: demo@dafl.vn / Password123!\nva admin@dafl.vn / Admin@123 (tai khoan seed).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "regEmail",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "cartItemId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "orderCode",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Health & Public",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Danh muc",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/categories",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Danh sach danh muc khong rong\", function () { const j = pm.response.json(); pm.expect(j.data).to.be.an(\"array\").that.is.not.empty; });",
+                  "pm.test(\"Luu bien categoryId\", function () { const j = pm.response.json(); pm.expect(j.data).to.not.be.undefined; pm.collectionVariables.set(\"categoryId\", j.data[0].id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Danh sach san pham",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?page=1&pageSize=12",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Danh sach san pham khong rong\", function () { const j = pm.response.json(); pm.expect(j.data).to.be.an(\"array\").that.is.not.empty; });",
+                  "pm.test(\"Luu bien productId\", function () { const j = pm.response.json(); pm.expect(j.data).to.not.be.undefined; pm.collectionVariables.set(\"productId\", j.data[0].id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Chi tiet san pham",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/{{productId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Dung san pham da chon\", function () { const j = pm.response.json(); pm.expect(j.data.id).to.eql(pm.collectionVariables.get(\"productId\")); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Tim kiem san pham",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?search=son&page=1&pageSize=10",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Dang ky nhan tin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/newsletter/subscribe",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"news-{{$timestamp}}@dafl.test\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Auth",
+      "item": [
+        {
+          "name": "POST Dang ky tai khoan moi",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{regEmail}}\", \"password\": \"Test123!\", \"fullName\": \"Tester Postman\", \"phoneNumber\": \"0987654321\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"regEmail\", \"test\" + Date.now() + \"@dafl.test\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Tra ve token\", function () { const j = pm.response.json(); pm.expect(j.data.token).to.be.a(\"string\").that.is.not.empty; });",
+                  "pm.test(\"Luu bien token\", function () { const j = pm.response.json(); pm.expect(j.data).to.not.be.undefined; pm.collectionVariables.set(\"token\", j.data.token); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Dang nhap demo",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"demo@dafl.vn\", \"password\": \"Password123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Tra ve token\", function () { const j = pm.response.json(); pm.expect(j.data.token).to.be.a(\"string\").that.is.not.empty; });",
+                  "pm.test(\"Luu bien token\", function () { const j = pm.response.json(); pm.expect(j.data).to.not.be.undefined; pm.collectionVariables.set(\"token\", j.data.token); });",
+                  "pm.test(\"Luu bien userId\", function () { const j = pm.response.json(); pm.expect(j.data).to.not.be.undefined; pm.collectionVariables.set(\"userId\", j.data.user.id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Dang nhap sai mat khau",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"demo@dafl.vn\", \"password\": \"SaiMatKhau123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"success = false\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(false); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Thong tin tai khoan",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Dung email demo\", function () { const j = pm.response.json(); pm.expect(j.data.email).to.eql(\"demo@dafl.vn\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Quen mat khau",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/forgot-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"demo@dafl.vn\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Hoi vien cua toi",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/membership/me",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - Gio hang & Voucher",
+      "item": [
+        {
+          "name": "POST Them vao gio hang",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/cart/items",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\": \"{{productId}}\", \"quantity\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Gio hang co san pham\", function () { const j = pm.response.json(); pm.expect(j.data.items).to.be.an(\"array\").that.is.not.empty; });",
+                  "pm.test(\"Luu bien cartItemId\", function () { const j = pm.response.json(); pm.expect(j.data).to.not.be.undefined; pm.collectionVariables.set(\"cartItemId\", j.data.items[0].id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Xem gio hang",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/cart",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Tong so luong >= 1\", function () { const j = pm.response.json(); pm.expect(j.data.totalQuantity).to.be.at.least(1); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Doi so luong = 2",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/cart/items/{{cartItemId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\": 2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Ap dung voucher DAFL20",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/vouchers/apply",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"DAFL20\", \"cartAmount\": 500000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Co so tien giam\", function () { const j = pm.response.json(); pm.expect(j.data.discountAmount).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - Dat hang & Don hang",
+      "item": [
+        {
+          "name": "POST Dat hang COD",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/orders/checkout",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerName\": \"Nguyễn Văn Demo\", \"customerEmail\": \"demo@dafl.vn\", \"customerPhone\": \"0987654321\", \"paymentMethod\": \"COD\", \"items\": [{\"productId\": \"{{productId}}\", \"quantity\": 1}], \"shipping\": {\"recipientName\": \"Nguyễn Văn Demo\", \"phone\": \"0987654321\", \"provinceCode\": \"1\", \"provinceName\": \"Thành phố Hà Nội\", \"districtCode\": \"1\", \"districtName\": \"Quận Ba Đình\", \"wardCode\": \"1\", \"wardName\": \"Phường Phúc Xá\", \"detailAddress\": \"Số 1 Đại Cồ Việt\", \"note\": \"\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Tra ve ma don\", function () { const j = pm.response.json(); pm.expect(j.data.orderId).to.be.a(\"string\").that.is.not.empty; pm.expect(j.data.orderCode).to.be.a(\"number\"); });",
+                  "pm.test(\"Luu bien orderId\", function () { const j = pm.response.json(); pm.expect(j.data).to.not.be.undefined; pm.collectionVariables.set(\"orderId\", j.data.orderId); });",
+                  "pm.test(\"Luu bien orderCode\", function () { const j = pm.response.json(); pm.expect(j.data).to.not.be.undefined; pm.collectionVariables.set(\"orderCode\", j.data.orderCode); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Chi tiet don hang",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/{{orderId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Dung don hang vua dat\", function () { const j = pm.response.json(); pm.expect(j.data.id).to.eql(pm.collectionVariables.get(\"orderId\")); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Lich su don hang",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/history",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Lich su la danh sach\", function () { const j = pm.response.json(); pm.expect(j.data).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Trang thai thanh toan",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments/status/{{orderCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Huy don hang vua dat",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\": \"Test tu dong Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 - Admin",
+      "item": [
+        {
+          "name": "POST Dang nhap admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@dafl.vn\", \"password\": \"Admin@123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });",
+                  "pm.test(\"Luu bien adminToken\", function () { const j = pm.response.json(); pm.expect(j.data).to.not.be.undefined; pm.collectionVariables.set(\"adminToken\", j.data.token); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Dashboard admin",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/dashboard",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Danh sach don hang admin",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/orders?page=1&pageSize=10",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Danh sach khach hang admin",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/customers",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Danh sach khuyen mai admin",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/promotions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Thoi gian phan hoi < 1000ms\", function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test(\"success = true\", function () { const j = pm.response.json(); pm.expect(j.success).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="DAFL Smoke Suite — Kiểm tra nhanh sau Deploy" verbose="1">
+    <parameter name="browser" value="chrome"/>
+    <listeners>
+        <listener class-name="vn.dafl.reportConfig.AllureTestListener"/>
+    </listeners>
+    <test name="Smoke — Luồng E2E cốt lõi">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="vn.dafl.tests.e2e.E2E_CustomerPurchaseFlowTest"/>
+        </classes>
+    </test>
+</suite>
+

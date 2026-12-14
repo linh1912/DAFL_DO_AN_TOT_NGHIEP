@@ -1,0 +1,75 @@
+@startuml Activity_QuanLyDonHang
+|Quản trị viên (SuperAdmin)|
+start
+:Mở menu "Quản lý đơn hàng";
+:Tìm kiếm và bấm xem chi tiết đơn hàng;
+
+|Giao diện Web / Frontend|
+:Gửi GET /api/admin/orders/{id};
+
+|Máy chủ Backend / API|
+:Truy vấn chi tiết đơn hàng và OrderStatusHistory;
+
+|Cơ sở dữ liệu PostgreSQL|
+:SELECT Order, OrderItems, StatusHistory;
+
+|Máy chủ Backend / API|
+:Trả về dữ liệu chi tiết đơn hàng;
+
+|Giao diện Web / Frontend|
+:Hiển thị chi tiết đơn và các nút chuyển trạng thái cho phép;
+
+|Quản trị viên (SuperAdmin)|
+:Chọn chuyển trạng thái mới;
+if (Trạng thái chọn là "Đang giao"?) then (Có)
+  :Nhập Đơn vị vận chuyển và Mã vận đơn;
+else if (Chọn "Hủy đơn"?) then (Có)
+  :Nhập lý do hủy bắt buộc;
+endif
+:Bấm nút "Xác nhận chuyển trạng thái";
+
+|Giao diện Web / Frontend|
+:Gửi PUT /api/admin/orders/{id}/status;
+
+|Máy chủ Backend / API|
+:Xác thực quyền SuperAdmin;
+:Kiểm tra quy tắc Máy trạng thái (State Machine):
+- Chờ xác nhận -> Đã xác nhận -> Đang chuẩn bị -> Đang giao -> Đã giao -> Hoàn thành;
+if (Chuyển trạng thái hợp lệ?) then (Không hợp lệ)
+  :Trả về lỗi 400 "Chuyển trạng thái không hợp lệ";
+  |Giao diện Web / Frontend|
+  :Hiển thị thông báo lỗi quy tắc;
+  stop
+else (Hợp lệ)
+  |Máy chủ Backend / API|
+  :Bắt đầu DB Transaction;
+  :Cập nhật trạng thái mới cho Order;
+  :Thêm bản ghi vào OrderStatusHistory;
+  
+  if (Đổi sang "Đã giao" & Đơn COD?) then (Đúng)
+    :Ghi nhận thanh toán tiền mặt COD;
+  else if (Đổi sang "Đã hủy"?) then (Đúng)
+    :Hoàn lại tồn kho vật lý (Stock = Stock + Qty);
+    :Hoàn lại điểm thưởng và lượt Voucher (nếu có);
+  else if (Đổi sang "Hoàn thành"?) then (Đúng)
+    :Cộng điểm tích lũy hội viên cho khách hàng;
+  endif
+
+  |Cơ sở dữ liệu PostgreSQL|
+  :UPDATE Orders;
+  :INSERT OrderStatusHistory;
+  :COMMIT Transaction;
+
+  |Máy chủ Backend / API|
+  :Gửi sự kiện trạng thái vào Kafka;
+  :Trả về 200 OK thông báo thành công;
+endif
+
+|Giao diện Web / Frontend|
+:Cập nhật badge trạng thái mới trên chi tiết đơn;
+:Hiển thị Toast "Cập nhật trạng thái đơn hàng thành công!";
+
+|Quản trị viên (SuperAdmin)|
+:Thấy trạng thái đơn đã đổi;
+stop
+@enduml

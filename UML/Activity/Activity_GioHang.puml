@@ -1,0 +1,66 @@
+@startuml Activity_GioHang
+|Khách hàng|
+start
+:Duyệt danh sách hoặc chi tiết sản phẩm;
+:Chọn số lượng mua;
+:Bấm "Thêm vào giỏ hàng";
+
+|Giao diện Web / Frontend|
+:Kiểm tra số lượng > 0;
+if (Số lượng hợp lệ?) then (Không)
+  :Hiển thị thông báo "Số lượng phải lớn hơn 0";
+  stop
+else (Có)
+  if (Đã đăng nhập?) then (Chưa)
+    :Lưu/cập nhật giỏ hàng tạm (localStorage);
+    :Cập nhật số đếm Badge giỏ hàng;
+    :Hiển thị Toast "Đã thêm vào giỏ hàng";
+    stop
+  else (Đã đăng nhập)
+    :Gửi request POST /api/cart/items (productId, quantity);
+  endif
+endif
+
+|Máy chủ Backend / API|
+:Xác thực JWT Token người dùng;
+:Truy vấn sản phẩm và tồn kho;
+
+|Cơ sở dữ liệu PostgreSQL|
+:SELECT Product WHERE Id = productId;
+:Trả về thông tin sản phẩm và Stock, ReservedStock;
+
+|Máy chủ Backend / API|
+:Tính tồn kho khả dụng = Stock - ReservedStock;
+if (Tồn kho khả dụng >= quantity?) then (Không)
+  :Trả về lỗi 400 "Sản phẩm đã hết hàng hoặc không đủ tồn kho";
+  |Giao diện Web / Frontend|
+  :Hiển thị cảnh báo vượt tồn kho;
+  stop
+else (Đủ hàng)
+  |Máy chủ Backend / API|
+  :Truy vấn giỏ hàng hiện tại của UserId;
+  |Cơ sở dữ liệu PostgreSQL|
+  :SELECT CartItems WHERE UserId = userId;
+  |Máy chủ Backend / API|
+  if (Sản phẩm đã có trong giỏ?) then (Có)
+    :Cộng dồn số lượng mới;
+  else (Chưa)
+    :Tạo mới CartItem;
+  endif
+  :Lưu giỏ hàng vào Database;
+  |Cơ sở dữ liệu PostgreSQL|
+  :COMMIT thay đổi giỏ hàng;
+  |Máy chủ Backend / API|
+  :Tính lại tổng tiền giỏ hàng;
+  :Trả về 200 OK kèm dữ liệu Cart cập nhật;
+endif
+
+|Giao diện Web / Frontend|
+:Cập nhật Redux Cart State;
+:Cập nhật Badge số lượng trên Header;
+:Mở Drawer / Popover giỏ hàng thông báo thành công;
+
+|Khách hàng|
+:Xem giỏ hàng đã có sản phẩm mới;
+stop
+@enduml

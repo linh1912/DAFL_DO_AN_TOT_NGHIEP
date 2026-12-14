@@ -1,0 +1,2 @@
+java.lang.AssertionError: Banner phai ghi dung so tien giam 10% tam tinh (tran 100.000d) expected [✓ Đã áp dụng mã DAFL10: -32.900đ] but found [✓ Đã áp dụng mã DAFL10: -32.900 ₫
+Bỏ chọn]

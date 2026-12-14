@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="DAFL Security Suite — Bảo mật cổng &amp; 45 Quyền RBAC" verbose="1">
+    <parameter name="browser" value="chrome"/>
+    <listeners>
+        <listener class-name="vn.dafl.reportConfig.AllureTestListener"/>
+    </listeners>
+    <test name="4. Bảo mật &amp; Phân quyền RBAC">
+        <classes>
+            <class name="vn.dafl.tests.security.PortalAndSessionSecurityTest"/>
+            <class name="vn.dafl.tests.security.AdminRbac45PermissionsTest"/>
+        </classes>
+    </test>
+</suite>
+

@@ -1,0 +1,59 @@
+@startuml Activity_DangNhap
+|Người dùng|
+start
+:Mở trang đăng nhập;
+:Nhập Email và Mật khẩu;
+:Bấm nút "Đăng nhập";
+
+|Giao diện Web / Frontend|
+:Kiểm tra tính hợp lệ form nhập liệu;
+if (Dữ liệu hợp lệ?) then (Sai)
+  :Hiển thị thông báo lỗi trường nhập;
+  stop
+else (Đúng)
+  :Gửi request POST /api/auth/login;
+endif
+
+|Máy chủ Backend / API|
+:Tiếp nhận request đăng nhập;
+:Truy vấn tài khoản theo Email;
+
+|Cơ sở dữ liệu PostgreSQL|
+:Thực thi SELECT thông tin người dùng;
+:Trả dữ liệu User và PasswordHash;
+
+|Máy chủ Backend / API|
+if (Tài khoản tồn tại & không bị khóa?) then (Không)
+  :Trả về lỗi 400 Bad Request;
+  |Giao diện Web / Frontend|
+  :Hiển thị thông báo "Email hoặc mật khẩu không chính xác";
+  stop
+else (Có)
+  |Máy chủ Backend / API|
+  :Xác thực mật khẩu với BCrypt;
+  if (Mật khẩu trùng khớp?) then (Không)
+    :Trả về lỗi 401 Unauthorized;
+    |Giao diện Web / Frontend|
+    :Hiển thị "Mật khẩu không đúng";
+    stop
+  else (Đúng)
+    |Máy chủ Backend / API|
+    :Tạo JWT Token (Role, UserId, Expire=1h);
+    :Ghi log đăng nhập thành công;
+    :Trả về 200 OK kèm JWT Token & User Profile;
+  endif
+endif
+
+|Giao diện Web / Frontend|
+:Lưu JWT Token vào LocalStorage;
+:Cập nhật trạng thái người dùng trong Redux/Context;
+if (Vai trò tài khoản?) then (SuperAdmin)
+  :Điều hướng sang Cổng quản trị Admin (:3001);
+else (Customer)
+  :Điều hướng về Trang chủ / Giỏ hàng (:3000);
+endif
+
+|Người dùng|
+:Nhìn thấy giao diện đã đăng nhập;
+stop
+@enduml

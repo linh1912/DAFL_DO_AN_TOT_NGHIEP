@@ -1,0 +1,1 @@
+{"uuid":"49efcd8a-ab49-4c95-bbee-1d5b1fb2c35f","name":"vn.dafl.commons.BaseTest.setUp","children":["be4bc847-319f-4308-99ec-8ee058588f01"],"description":"","befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1794542459745,"stop":1794542460224}],"afters":[],"start":1794542459745,"stop":1794542460224}

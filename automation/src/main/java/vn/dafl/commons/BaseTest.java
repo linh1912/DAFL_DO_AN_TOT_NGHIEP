@@ -39,7 +39,11 @@ public abstract class BaseTest {
     public void setUp(@Optional("chrome") String browserName) {
         baseUrl = GlobalConstants.getAppUrl();
         DriverManager.setDriver(initBrowser(browserName));
-        getDriver().manage().window().maximize();
+        if (isHeadless()) {
+            getDriver().manage().window().setSize(new org.openqa.selenium.Dimension(1920, 1080));
+        } else {
+            getDriver().manage().window().maximize();
+        }
         getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
     }
 

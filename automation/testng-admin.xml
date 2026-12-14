@@ -1,21 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Bộ kiểm thử Admin DAFL — Quản trị" verbose="1">
+<suite name="DAFL Admin Regression — Quản trị (212 TCs + RBAC)" verbose="1">
     <parameter name="browser" value="chrome"/>
-
     <listeners>
         <listener class-name="vn.dafl.reportConfig.AllureTestListener"/>
     </listeners>
-
-    <!-- Chi chay test admin: 6 lop, 46 test (chi can app Admin rieng :3001; dot 13: +AdminWave13Test ADM-W13-01..04; dot redesign form admin: +AdminUploadTest UP-01..03; dot 16: +AdminReviewTest RVM-01..08) -->
-    <test name="Quản trị">
+    <test name="3. Admin Portal — Các phân hệ quản trị">
         <classes>
-            <class name="vn.dafl.tests.admin.AdminAndNewsletterTest"/>
-            <class name="vn.dafl.tests.admin.AdminDetailTest"/>
-            <class name="vn.dafl.tests.admin.AdminCrudTest"/>
-            <class name="vn.dafl.tests.admin.AdminWave13Test"/>
-            <class name="vn.dafl.tests.admin.AdminUploadTest"/>
-            <class name="vn.dafl.tests.admin.AdminReviewTest"/>
+            <class name="vn.dafl.tests.admin.auth.AdminLoginSessionTest"/>
+            <class name="vn.dafl.tests.admin.auth.AdminProfileAccountTest"/>
+            <class name="vn.dafl.tests.admin.dashboard.AdminDashboardKpiTest"/>
+            <class name="vn.dafl.tests.admin.sales.AdminOrderTest"/>
+            <class name="vn.dafl.tests.admin.sales.AdminReturnRefundTest"/>
+            <class name="vn.dafl.tests.admin.catalog.AdminProductTest"/>
+            <class name="vn.dafl.tests.admin.catalog.AdminCategoryTest"/>
+            <class name="vn.dafl.tests.admin.marketing.AdminPromotionTest"/>
+            <class name="vn.dafl.tests.admin.marketing.AdminReviewTest"/>
+            <class name="vn.dafl.tests.admin.marketing.AdminMembershipTierTest"/>
+            <class name="vn.dafl.tests.admin.customers.AdminCustomerTest"/>
+            <class name="vn.dafl.tests.admin.system.AdminAuditLogTest"/>
+            <class name="vn.dafl.tests.admin.system.AdminDesignSystemTest"/>
+            <class name="vn.dafl.tests.security.AdminRbac45PermissionsTest"/>
+            <class name="vn.dafl.tests.e2e.SyncBidirectionalTest"/>
         </classes>
     </test>
 </suite>

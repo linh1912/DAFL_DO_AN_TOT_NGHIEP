@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="DAFL E2E Suite — Luồng End-to-End &amp; Liên thông Admin-Web" verbose="1">
+    <parameter name="browser" value="chrome"/>
+    <listeners>
+        <listener class-name="vn.dafl.reportConfig.AllureTestListener"/>
+    </listeners>
+    <test name="1. Luồng End-to-End &amp; Đồng bộ 2 chiều">
+        <classes>
+            <class name="vn.dafl.tests.e2e.E2E_CustomerPurchaseFlowTest"/>
+            <class name="vn.dafl.tests.e2e.E2E_OrderReturnRefundFlowTest"/>
+            <class name="vn.dafl.tests.e2e.SyncAdminToWebTest"/>
+            <class name="vn.dafl.tests.e2e.SyncBidirectionalTest"/>
+        </classes>
+    </test>
+</suite>
+

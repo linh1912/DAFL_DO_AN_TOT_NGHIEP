@@ -1,44 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Bộ kiểm thử tự động DAFL — Kiểm thử liên tục" verbose="1">
+<suite name="DAFL Master Test Suite — Toàn bộ hệ thống (E2E + Web + Admin + Security)" verbose="1">
     <parameter name="browser" value="chrome"/>
-
     <listeners>
         <listener class-name="vn.dafl.reportConfig.AllureTestListener"/>
     </listeners>
-
-    <!-- Khoi 1: Web ban hang (26 lop, 275 test; dot 15: +Wave15FeaturesTest RV/PT/BD; dot 15.1: +12 lop moi, 156 test tu file manual v15.1) -->
-    <test name="Web — Cửa hàng">
-        <classes>
-            <class name="vn.dafl.tests.web.auth.AuthTest"/>
-            <class name="vn.dafl.tests.web.catalog.CatalogAndSearchTest"/>
-            <class name="vn.dafl.tests.web.catalog.ProductDetailTest"/>
-            <class name="vn.dafl.tests.web.cart.CartManagementTest"/>
-            <class name="vn.dafl.tests.web.checkout.CheckoutAndOrderTest"/>
-            <class name="vn.dafl.tests.web.orders.OrderCancellationTest"/>
-            <class name="vn.dafl.tests.web.profile.ProfileAndAddressTest"/>
-            <class name="vn.dafl.tests.web.home.HomeHeroTest"/>
-            <class name="vn.dafl.tests.web.home.NotFoundPageTest"/>
-            <class name="vn.dafl.tests.web.home.NewsletterTest"/>
-            <class name="vn.dafl.tests.web.membership.MembershipTest"/>
-            <class name="vn.dafl.tests.web.EndToEndShoppingFlowTest"/>
-            <class name="vn.dafl.tests.web.NegativeAndExceptionScenariosTest"/>
-            <class name="vn.dafl.tests.web.Wave15FeaturesTest"/>
-            <class name="vn.dafl.tests.web.home.HomePageTest"/>
-            <class name="vn.dafl.tests.web.home.HomeHeaderTest"/>
-            <class name="vn.dafl.tests.web.home.NotificationsFooterTest"/>
-        </classes>
-    </test>
-
-    <!-- Khoi 2: Admin (6 lop, 46 test) -->
-    <test name="Quản trị">
-        <classes>
-            <class name="vn.dafl.tests.admin.AdminAndNewsletterTest"/>
-            <class name="vn.dafl.tests.admin.AdminDetailTest"/>
-            <class name="vn.dafl.tests.admin.AdminCrudTest"/>
-            <class name="vn.dafl.tests.admin.AdminWave13Test"/>
-            <class name="vn.dafl.tests.admin.AdminUploadTest"/>
-            <class name="vn.dafl.tests.admin.AdminReviewTest"/>
-        </classes>
-    </test>
+    <suite-files>
+        <suite-file path="testng-e2e.xml"/>
+        <suite-file path="testng-web.xml"/>
+        <suite-file path="testng-admin.xml"/>
+        <suite-file path="testng-security.xml"/>
+    </suite-files>
 </suite>

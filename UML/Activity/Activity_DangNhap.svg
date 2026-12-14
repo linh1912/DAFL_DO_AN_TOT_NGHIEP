@@ -1,0 +1,116 @@
+<svg width="1200" height="1150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3C4043" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="40" y="15" width="1120" height="50" rx="8" fill="#1A73E8" />
+  <text x="600" y="47" font-family="'Segoe UI', Arial" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">QUY TRÌNH ĐĂNG NHẬP VÀ PHÂN QUYỀN HỆ THỐNG DAFL</text>
+
+  <!-- Swimlane Headers -->
+  <rect x="40" y="85" width="280" height="40" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5" />
+  <text x="180" y="110" font-family="'Segoe UI', Arial" font-size="13" font-weight="bold" fill="#1A73E8" text-anchor="middle">1. Người dùng / Quản trị viên</text>
+
+  <rect x="320" y="85" width="280" height="40" fill="#E6F4EA" stroke="#34A853" stroke-width="1.5" />
+  <text x="460" y="110" font-family="'Segoe UI', Arial" font-size="13" font-weight="bold" fill="#137333" text-anchor="middle">2. Giao diện Web / Frontend</text>
+
+  <rect x="600" y="85" width="280" height="40" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.5" />
+  <text x="740" y="110" font-family="'Segoe UI', Arial" font-size="13" font-weight="bold" fill="#B06000" text-anchor="middle">3. Máy chủ Backend / API</text>
+
+  <rect x="880" y="85" width="280" height="40" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.5" />
+  <text x="1020" y="110" font-family="'Segoe UI', Arial" font-size="13" font-weight="bold" fill="#C5221F" text-anchor="middle">4. Cơ sở dữ liệu PostgreSQL</text>
+
+  <!-- Swimlane Body Background & Dividing Lines -->
+  <rect x="40" y="125" width="1120" height="1010" fill="#FFFFFF" stroke="#BDC1C6" stroke-width="1.5" />
+  <line x1="320" y1="125" x2="320" y2="1135" stroke="#DADCE0" stroke-width="1.5" />
+  <line x1="600" y1="125" x2="600" y2="1135" stroke="#DADCE0" stroke-width="1.5" />
+  <line x1="880" y1="125" x2="880" y2="1135" stroke="#DADCE0" stroke-width="1.5" />
+
+  <circle cx="180" cy="160" r="12" fill="#202124" />
+  <line x1="180" y1="172" x2="180" y2="205" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <rect x="75" y="207" width="210" height="46" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="180" y="225" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Nhập Email &amp; Mật khẩu</text>
+  <text x="180" y="242" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Bấm nút 'Đăng nhập'</text>
+  <line x1="285" y1="230" x2="355" y2="230" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <rect x="355" y="207" width="210" height="46" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="460" y="225" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Kiểm tra form validation</text>
+  <text x="460" y="242" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Email đúng mẫu, không trống</text>
+  <line x1="460" y1="253" x2="460" y2="295" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <polygon points="460,294 505,320 460,346 415,320" fill="#FEF7E0" stroke="#F9AB00" stroke-width="1.8" filter="url(#shadow)" />
+  <text x="460" y="324" font-family="'Segoe UI', Arial" font-size="10.5" font-weight="bold" fill="#7A4B00" text-anchor="middle">Hợp lệ?</text>
+  <line x1="460" y1="346" x2="460" y2="395" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  <rect x="438" y="356.5" width="44" height="15" fill="#FFFFFF" rx="3" /><text x="460" y="367.5" font-family="'Segoe UI', Arial" font-size="10" font-weight="bold" fill="#D93025" text-anchor="middle">[Đúng]</text>
+  <line x1="415" y1="320" x2="285" y2="320" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  <rect x="328" y="306" width="44" height="15" fill="#FFFFFF" rx="3" /><text x="350" y="317" font-family="'Segoe UI', Arial" font-size="10" font-weight="bold" fill="#D93025" text-anchor="middle">[Sai]</text>
+  <rect x="85" y="300" width="190" height="40" rx="8" fill="#FCE8E6" stroke="#D93025" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="180" y="315" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Báo lỗi trên form</text>
+  <text x="180" y="332" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Yêu cầu nhập lại trường sai</text>
+  <rect x="355" y="397" width="210" height="46" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="460" y="415" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Gửi POST /api/auth/login</text>
+  <text x="460" y="432" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Kèm Email &amp; Password</text>
+  <line x1="565" y1="420" x2="635" y2="420" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <rect x="635" y="397" width="210" height="46" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="740" y="415" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Tiếp nhận request</text>
+  <text x="740" y="432" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Truy vấn tài khoản theo Email</text>
+  <line x1="845" y1="420" x2="915" y2="420" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <rect x="915" y="397" width="210" height="46" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="1020" y="415" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">SELECT Users WHERE Email</text>
+  <text x="1020" y="432" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Lấy PasswordHash, IsLocked</text>
+  <line x1="915" y1="440" x2="845" y2="490" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <rect x="635" y="482" width="210" height="46" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="740" y="500" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Kiểm tra User &amp; Verify BCrypt</text>
+  <text x="740" y="517" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Xác thực mã băm mật khẩu</text>
+  <line x1="740" y1="528" x2="740" y2="570" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <polygon points="740,569 785,595 740,621 695,595" fill="#FEF7E0" stroke="#F9AB00" stroke-width="1.8" filter="url(#shadow)" />
+  <text x="740" y="599" font-family="'Segoe UI', Arial" font-size="10.5" font-weight="bold" fill="#7A4B00" text-anchor="middle">Hợp lệ?</text>
+  <line x1="740" y1="621" x2="740" y2="670" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  <rect x="718" y="631.5" width="44" height="15" fill="#FFFFFF" rx="3" /><text x="740" y="642.5" font-family="'Segoe UI', Arial" font-size="10" font-weight="bold" fill="#D93025" text-anchor="middle">[Đúng]</text>
+  <line x1="695" y1="595" x2="565" y2="595" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  <rect x="608" y="581" width="44" height="15" fill="#FFFFFF" rx="3" /><text x="630" y="592" font-family="'Segoe UI', Arial" font-size="10" font-weight="bold" fill="#D93025" text-anchor="middle">[Sai]</text>
+  <rect x="360" y="573" width="200" height="44" rx="8" fill="#FCE8E6" stroke="#D93025" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="460" y="590" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Hiển thị thông báo lỗi</text>
+  <text x="460" y="607" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Email hoặc mật khẩu không đúng</text>
+  <rect x="632.5" y="670" width="215" height="50" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="740" y="690" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Tạo JWT Token (1 giờ)</text>
+  <text x="740" y="707" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Kèm Role, UserId, MembershipTier</text>
+  <line x1="633" y1="695" x2="565" y2="695" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <rect x="355" y="670" width="210" height="50" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="460" y="690" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Lưu JWT vào LocalStorage</text>
+  <text x="460" y="707" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Cập nhật User Context / State</text>
+  <line x1="460" y1="720" x2="460" y2="765" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <polygon points="460,764 505,790 460,816 415,790" fill="#FEF7E0" stroke="#F9AB00" stroke-width="1.8" filter="url(#shadow)" />
+  <text x="460" y="794" font-family="'Segoe UI', Arial" font-size="10.5" font-weight="bold" fill="#7A4B00" text-anchor="middle">Vai trò?</text>
+  <line x1="415" y1="790" x2="285" y2="790" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  <rect x="328" y="776" width="44" height="15" fill="#FFFFFF" rx="3" /><text x="350" y="787" font-family="'Segoe UI', Arial" font-size="10" font-weight="bold" fill="#D93025" text-anchor="middle">[Customer]</text>
+  <rect x="85" y="768" width="190" height="44" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="180" y="785" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Điều hướng Cửa hàng (:3000)</text>
+  <text x="180" y="802" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Mở trang chủ / giỏ hàng</text>
+  <line x1="180" y1="812" x2="180" y2="855" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <line x1="505" y1="790" x2="635" y2="790" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  <rect x="548" y="776" width="44" height="15" fill="#FFFFFF" rx="3" /><text x="570" y="787" font-family="'Segoe UI', Arial" font-size="10" font-weight="bold" fill="#D93025" text-anchor="middle">[Admin]</text>
+  <rect x="640" y="768" width="200" height="44" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="740" y="785" font-family="'Segoe UI', Arial" font-size="11.5" font-weight="600" fill="#202124" text-anchor="middle">Điều hướng Admin (:3001)</text>
+  <text x="740" y="802" font-family="'Segoe UI', Arial" font-size="10.5" fill="#5F6368" text-anchor="middle">Vào trang Tổng quan Dashboard</text>
+  <line x1="740" y1="812" x2="740" y2="855" stroke="#3C4043" stroke-width="1.6" marker-end="url(#arrowDark)" />
+  
+  <circle cx="180" cy="875" r="14" fill="none" stroke="#202124" stroke-width="2" />
+  <circle cx="180" cy="875" r="9" fill="#202124" />
+  <circle cx="740" cy="875" r="14" fill="none" stroke="#202124" stroke-width="2" />
+  <circle cx="740" cy="875" r="9" fill="#202124" />
+
+</svg>

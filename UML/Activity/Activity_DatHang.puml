@@ -1,0 +1,68 @@
+@startuml Activity_DatHang
+|Khách hàng|
+start
+:Mở trang thanh toán (Checkout);
+:Nhập thông tin giao hàng (họ tên, SĐT, địa chỉ);
+:Chọn hình thức thanh toán COD;
+:Nhập mã giảm giá Voucher (tùy chọn);
+:Bấm nút "Đặt hàng";
+
+|Giao diện Web / Frontend|
+:Kiểm tra form validation (SĐT 10 số, địa chỉ >= 5 ký tự);
+if (Form hợp lệ?) then (Không)
+  :Báo lỗi trường dữ liệu màu đỏ;
+  stop
+else (Hợp lệ)
+  :Hiển thị trạng thái Loading;
+  :Gửi request POST /api/orders/checkout;
+endif
+
+|Máy chủ Backend / API|
+:Xác thực JWT Token;
+:Bắt đầu Database Transaction;
+
+|Cơ sở dữ liệu PostgreSQL|
+:SELECT CartItems và khóa dòng kiểm tra;
+:SELECT Products kiểm tra tồn kho vật lý;
+
+|Máy chủ Backend / API|
+if (Tất cả sản phẩm đủ tồn kho?) then (Không)
+  :Rollback Transaction;
+  :Trả về lỗi 400 "Sản phẩm trong giỏ đã hết hàng";
+  |Giao diện Web / Frontend|
+  :Hiển thị cảnh báo hết hàng cho người dùng;
+  stop
+else (Đủ tồn kho)
+  |Máy chủ Backend / API|
+  if (Có áp dụng Voucher?) then (Có)
+    :Kiểm tra điều kiện đơn tối thiểu & hạn dùng;
+    :Tính số tiền giảm giá;
+    :Tăng UsedCount của Voucher;
+  endif
+  :Tính phí ship (0đ nếu >= 299K, ngược lại 25K);
+  :Tính tổng thanh toán = Tiền hàng - Giảm giá + Phí ship;
+  :Sinh mã đơn hàng DH{yyyyMMdd}-{NNNN};
+  :Trừ tồn kho vật lý của từng sản phẩm;
+  :Tạo Order ở trạng thái "Chờ xác nhận";
+  :Xóa các CartItem đã đặt khỏi giỏ hàng;
+  
+  |Cơ sở dữ liệu PostgreSQL|
+  :INSERT Order & OrderItems;
+  :UPDATE Product.Stock = Stock - Quantity;
+  :DELETE CartItems WHERE UserId = userId;
+  :COMMIT Transaction;
+  
+  |Máy chủ Backend / API|
+  :Gửi sự kiện OrderCreated vào Kafka;
+  :Trả về 201 Created kèm OrderCode & thông tin đơn;
+endif
+
+|Giao diện Web / Frontend|
+:Xóa giỏ hàng trong Local State;
+:Chuyển hướng sang trang "Đơn hàng của tôi";
+:Hiển thị Toast "Đặt hàng thành công!";
+
+|Khách hàng|
+:Xem mã đơn hàng và trạng thái "Chờ xác nhận";
+stop
+@enduml

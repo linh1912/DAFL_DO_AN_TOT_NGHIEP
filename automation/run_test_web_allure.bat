@@ -4,7 +4,7 @@ echo ========================================================
 echo   DAFL AUTOMATION - DO AN CONTINUOUS TESTING
 echo   Che do: Chay test WEB (testng-web.xml) + tao bao cao Allure
 echo   Target SUT: http://localhost:3000 - 13 lop web, 107 test
-echo   Bao cao HTML: automation\target\site\allure-maven-plugin\index.html
+echo   Bao cao HTML: bao-cao\allure-web-YYYYMMDD-HHMMSS\index.html
 echo ========================================================
 cd /d "%~dp0"
 
@@ -21,6 +21,9 @@ if not "%HTTP_CODE%"=="200" (
 echo [OK] Web :3000 dang chay (HTTP 200).
 
 rem ===== Buoc 1: Chay test web (dung lai script cu, co san JAVA_HOME + Maven Wrapper) =====
+rem ===== Xoa ket qua Allure cu de bao cao chi co lan chay nay =====
+if exist "target\allure-results" rmdir /s /q "target\allure-results"
+
 echo [1/2] Dang chay 107 test web (Chrome co giao dien)...
 call "%~dp0run_test_web.bat"
 
@@ -37,8 +40,12 @@ if not exist "target\site\allure-maven-plugin\index.html" (
     pause
     exit /b 1
 )
+for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss"') do set TS=%%i
+xcopy /e /i /q "target\site\allure-maven-plugin" "..\bao-cao\allure-web-%TS%"
+xcopy /e /i /q "target\allure-results" "..\bao-cao\allure-results-web-%TS%"
 echo [OK] Bao cao Allure da tao xong:
-echo      %~dp0target\site\allure-maven-plugin\index.html
-start "" "target\site\allure-maven-plugin\index.html"
+echo      %~dp0..\bao-cao\allure-web-%TS%\index.html
+echo [OK] Dang mo bao cao qua may chu local - xem xong bam Ctrl + C de dung.
+call "%~dp0mvnw.cmd" allure:serve
 pause
 exit /b 0

@@ -5,7 +5,7 @@ echo   DAFL AUTOMATION - DO AN CONTINUOUS TESTING
 echo   Che do: Chay 1 LOP TEST tuy chon + tao bao cao Allure
 echo   Cach dung: run_test_single.bat TenLop [web ^| admin]
 echo   Vi du: run_test_single.bat AuthTest web
-echo          run_test_single.bat AdminCrudTest admin
+echo          run_test_single.bat AdminProductTest admin
 echo ========================================================
 cd /d "%~dp0"
 
@@ -25,7 +25,7 @@ exit /b 1
 :SIDE_OK
 if /i "%SIDE%"=="web" set "APP_URL=http://localhost:3000"
 if /i "%SIDE%"=="admin" set "APP_URL=http://localhost:3001"
-rem Tim file lop de quy trong thu muc cua side (web chia theo nhom chuc nang)
+rem Tim file lop de quy trong thu muc cua side (web + admin deu chia theo nhom chuc nang)
 rem va suy FQCN tu duong dan file; khong thay thi bao loi o NOCLASS.
 if exist "%TEMP%\dafl-fqcn.txt" del "%TEMP%\dafl-fqcn.txt"
 powershell -NoProfile -Command "$f = Get-ChildItem -Recurse -Filter '%CLASS_NAME%.java' 'src\test\java\vn\dafl\tests\%SIDE%' | Select-Object -First 1; if ($f) { $r = $f.FullName.Substring($f.FullName.IndexOf('vn\dafl\tests\')) -replace '\\', '.' -replace '\.java$', ''; Set-Content -Path '%TEMP%\dafl-fqcn.txt' -Value $r -NoNewline }"
@@ -122,7 +122,7 @@ exit /b 0
 :NOCLASS
 echo [LOI] Khong tim thay lop %CLASS_NAME% trong thu muc %SIDE%.
 echo Cac lop web (go ten lop, khong can thu muc con - script tu tim file): AuthTest, CatalogAndSearchTest, ProductDetailTest, CartManagementTest, CheckoutAndOrderTest, OrderCancellationTest, ProfileAndAddressTest, MembershipTest, HomeHeroTest, HomePageTest, HomeHeaderTest, NewsletterTest, NotFoundPageTest, NotificationsFooterTest, Wave15FeaturesTest, EndToEndShoppingFlowTest, NegativeAndExceptionScenariosTest
-echo Cac lop admin: AdminAndNewsletterTest, AdminCrudTest, AdminDetailTest, AdminUploadTest, AdminWave13Test, AdminReviewTest
+echo Cac lop admin (theo phan he - go ten lop, khong can thu muc con, script tu tim file): catalog: AdminCatalogBrowseTest, AdminProductTest, AdminProductFormTest, AdminCategoryTest, AdminCategoryFormTest, AdminUploadTest; promotions: AdminPromoTest, AdminPromoFormTest; orders: AdminOrderTest; customers: AdminCustomerTest, AdminMembershipTest; reviews: AdminReviewTest; system: AdminAccessTest, AdminDashboardTest, AdminLoginTest, AdminProfileTest, AdminWave13Test, AdminDot18Test
 pause
 exit /b 1
 

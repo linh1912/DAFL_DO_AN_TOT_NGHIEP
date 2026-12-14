@@ -1,0 +1,2 @@
+java.lang.AssertionError: Banner phai dung nguyen van '-20.000đ' expected [✓ Đã áp dụng mã DAFL20: -20.000đ] but found [✓ Đã áp dụng mã DAFL20: -20.000 ₫
+Bỏ chọn]

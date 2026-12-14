@@ -1,0 +1,65 @@
+@startuml Activity_QuanLySanPham
+|Quản trị viên (SuperAdmin)|
+start
+:Mở menu "Quản lý sản phẩm" trên Admin Portal;
+:Bấm nút "+ Thêm sản phẩm mới";
+:Nhập tên SP, chọn danh mục, giá bán, tồn kho;
+:Tải ảnh sản phẩm lên;
+:Bấm nút "Lưu sản phẩm";
+
+|Giao diện Web / Frontend|
+:Kiểm tra dữ liệu bắt buộc và định dạng ảnh (<= 5MB);
+if (Form hợp lệ?) then (Không)
+  :Hiển thị lỗi validation trên modal;
+  stop
+else (Hợp lệ)
+  :Gửi request POST /api/admin/products (Multipart/Form-Data);
+endif
+
+|Máy chủ Backend / API|
+:Xác thực JWT Token vai trò SuperAdmin;
+if (Quyền hợp lệ?) then (Không)
+  :Trả về lỗi 403 Forbidden;
+  |Giao diện Web / Frontend|
+  :Hiển thị thông báo "Bạn không có quyền thực hiện";
+  stop
+else (Hợp lệ)
+  |Máy chủ Backend / API|
+  :Tạo Slug chuẩn SEO từ tên sản phẩm;
+  :Sinh mã sản phẩm tự động SP-xxxx (nếu để trống);
+  :Kiểm tra trùng mã hoặc slug trong Database;
+  
+  |Cơ sở dữ liệu PostgreSQL|
+  :SELECT COUNT(*) FROM Products WHERE Code=code OR Slug=slug;
+  
+  |Máy chủ Backend / API|
+  if (Mã hoặc Slug đã tồn tại?) then (Trùng lặp)
+    :Trả về lỗi 400 "Mã hoặc slug sản phẩm đã tồn tại";
+    |Giao diện Web / Frontend|
+    :Hiển thị thông báo trùng mã sản phẩm;
+    stop
+  else (Hợp lệ)
+    |Máy chủ Backend / API|
+    :Lưu file ảnh vào thư mục /uploads/products;
+    :Tạo Entity Product mới với trạng thái IsActive = true;
+    :Ghi log hành động vào AuditLog;
+    
+    |Cơ sở dữ liệu PostgreSQL|
+    :INSERT INTO Products;
+    :INSERT INTO AuditLogs;
+    :COMMIT;
+    
+    |Máy chủ Backend / API|
+    :Trả về 201 Created kèm dữ liệu Product mới;
+  endif
+endif
+
+|Giao diện Web / Frontend|
+:Đóng modal/drawer thêm sản phẩm;
+:Tải lại danh sách sản phẩm trên Data Table;
+:Hiển thị Toast thông báo "Thêm sản phẩm thành công!";
+
+|Quản trị viên (SuperAdmin)|
+:Thấy sản phẩm mới hiển thị trên đầu bảng;
+stop
+@enduml

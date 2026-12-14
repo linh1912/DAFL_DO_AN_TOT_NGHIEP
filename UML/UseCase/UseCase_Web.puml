@@ -1,0 +1,77 @@
+@startuml UseCase_Web
+left to right direction
+skinparam packageStyle rectangle
+skinparam roundcorner 10
+skinparam shadowing false
+skinparam defaultFontName Segoe UI, Arial
+skinparam defaultFontSize 13
+
+actor "Khách vãng lai" as Guest #E8F0FE
+actor "Khách hàng" as Customer #E8F0FE
+actor "Hệ thống PayOS" as PayOS #E6F4EA
+
+Guest <|-- Customer : Kế thừa
+
+rectangle "Phân hệ Cửa hàng trực tuyến (DAFL Web Store)" {
+  usecase "Đăng ký tài khoản" as UC_Register
+  usecase "Đăng nhập tài khoản" as UC_Login
+  usecase "Quên mật khẩu" as UC_Forgot
+  usecase "Xác thực thông tin (JWT)" as UC_AuthValidate
+
+  usecase "Tìm kiếm & Xem sản phẩm" as UC_Search
+  usecase "Lọc theo danh mục & Giá" as UC_Filter
+  usecase "Sắp xếp kết quả" as UC_Sort
+  usecase "Xem chi tiết & Đánh giá" as UC_Detail
+
+  usecase "Quản lý giỏ hàng" as UC_Cart
+  usecase "Kiểm tra tồn kho khả dụng" as UC_CheckStock
+  usecase "Gộp giỏ hàng vãng lai vào tài khoản" as UC_MergeCart
+
+  usecase "Đặt hàng (Checkout)" as UC_Checkout
+  usecase "Áp dụng mã giảm giá" as UC_Voucher
+  usecase "Sử dụng điểm hội viên" as UC_Points
+
+  usecase "Thanh toán qua PayOS" as UC_PayOS
+  usecase "Tạo mã VietQR & Link thanh toán" as UC_GenQR
+  usecase "Xác minh Webhook (HMAC-SHA256)" as UC_VerifyWebhook
+
+  usecase "Theo dõi & Hủy đơn hàng" as UC_TrackOrder
+  usecase "Xem lịch sử trạng thái" as UC_History
+  usecase "Yêu cầu trả hàng & hoàn tiền" as UC_ReturnRequest
+
+  usecase "Đánh giá sản phẩm đã mua" as UC_Review
+  usecase "Xem thông tin hội viên & tích điểm" as UC_Loyalty
+}
+
+Guest --> UC_Register
+Guest --> UC_Login
+Guest --> UC_Search
+Guest --> UC_Cart
+
+Customer --> UC_Checkout
+Customer --> UC_PayOS
+Customer --> UC_TrackOrder
+Customer --> UC_Review
+Customer --> UC_Loyalty
+
+UC_Login ..> UC_AuthValidate : <<include>>
+UC_Forgot .> UC_Login : <<extend>>
+
+UC_Search ..> UC_Filter : <<include>>
+UC_Search ..> UC_Sort : <<include>>
+UC_Detail .> UC_Search : <<extend>>
+
+UC_Cart ..> UC_CheckStock : <<include>>
+UC_MergeCart .> UC_Cart : <<extend>>
+
+UC_Checkout ..> UC_CheckStock : <<include>>
+UC_Checkout ..> UC_Voucher : <<include>>
+UC_Points .> UC_Checkout : <<extend>>
+
+UC_PayOS ..> UC_GenQR : <<include>>
+UC_PayOS ..> UC_VerifyWebhook : <<include>>
+UC_VerifyWebhook <-- PayOS : Webhook Callback
+
+UC_TrackOrder ..> UC_History : <<include>>
+UC_ReturnRequest .> UC_TrackOrder : <<extend>>
+@enduml

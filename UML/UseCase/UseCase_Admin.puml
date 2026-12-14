@@ -1,0 +1,56 @@
+@startuml UseCase_Admin
+left to right direction
+skinparam packageStyle rectangle
+skinparam roundcorner 10
+skinparam shadowing false
+skinparam defaultFontName Segoe UI, Arial
+skinparam defaultFontSize 13
+
+actor "Quản trị viên (SuperAdmin)" as Admin #FCE8E6
+
+rectangle "Phân hệ Quản trị (DAFL Admin Portal)" {
+  usecase "Đăng nhập trang quản trị" as UC_AdminLogin
+  usecase "Xem tổng quan & Báo cáo doanh thu" as UC_Dashboard
+  
+  usecase "Quản lý sản phẩm" as UC_Product
+  usecase "Tải ảnh sản phẩm (Upload Image)" as UC_Upload
+  usecase "Kiểm tra trạng thái trước khi xóa" as UC_CheckActive
+  
+  usecase "Quản lý danh mục" as UC_Category
+  
+  usecase "Quản lý đơn hàng" as UC_Order
+  usecase "Đổi trạng thái theo máy trạng thái" as UC_ChangeStatus
+  usecase "Ghi nhận mã vận đơn & Vận chuyển" as UC_ShippingCode
+  usecase "Hủy đơn & Nhập lý do bắt buộc" as UC_CancelOrder
+  usecase "Ghi nhận thu tiền COD" as UC_ConfirmCOD
+
+  usecase "Quản lý mã khuyến mãi (Voucher)" as UC_Voucher
+  usecase "Kích hoạt / Tắt mã khẩn cấp" as UC_ToggleVoucher
+  usecase "Theo dõi lượt sử dụng Voucher" as UC_VoucherReport
+
+  usecase "Quản lý khách hàng & Hội viên" as UC_Customer
+  usecase "Xử lý trả hàng & Ghi nhận hoàn tiền" as UC_Return
+  usecase "Xem nhật ký hệ thống (Audit Log)" as UC_AuditLog
+}
+
+Admin --> UC_AdminLogin
+Admin --> UC_Dashboard
+Admin --> UC_Product
+Admin --> UC_Category
+Admin --> UC_Order
+Admin --> UC_Voucher
+Admin --> UC_Customer
+Admin --> UC_Return
+Admin --> UC_AuditLog
+
+UC_Product ..> UC_Upload : <<include>>
+UC_Product ..> UC_CheckActive : <<include>>
+
+UC_Order ..> UC_ChangeStatus : <<include>>
+UC_ShippingCode .> UC_ChangeStatus : <<extend>>
+UC_ConfirmCOD .> UC_ChangeStatus : <<extend>>
+UC_CancelOrder .> UC_Order : <<extend>>
+
+UC_ToggleVoucher .> UC_Voucher : <<extend>>
+UC_Voucher ..> UC_VoucherReport : <<include>>
+@enduml
