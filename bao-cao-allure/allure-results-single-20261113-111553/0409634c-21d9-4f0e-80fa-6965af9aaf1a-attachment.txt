@@ -1,1 +1,0 @@
-java.lang.AssertionError: Don vua dat phai xuat hien trong danh sach expected [true] but found [false]

@@ -7,7 +7,10 @@ Thư mục này chứa toàn bộ cấu hình **Zero-touch Jenkins as Code (JCas
 2. **Cài đặt sẵn Allure Commandline 2.30.0**: Sẵn sàng hiển thị Allure Dashboard cho Selenium E2E Test.
 3. **Tự tạo tài khoản Admin**: `admin` / `adminpassword123`.
 4. **Tự cấu hình CSP**: Để xem JMeter Performance Dashboard.
-5. **Tự động tạo Job Pipeline**: Job `DAFL-Pipeline` trỏ sẵn vào `Jenkinsfile` trên nhánh `develop`.
+5. **Tự động tạo 3 Job Pipeline** trên nhánh `main`:
+   - `DAFL-Pipeline` → `Jenkinsfile` (full Automation + Performance + Deploy)
+   - `DAFL-Automation` → `ci/jenkins/pipelines/Jenkinsfile.auto` (chỉ Selenium Automation + Functional Gate)
+   - `DAFL-Performance` → `ci/jenkins/pipelines/Jenkinsfile.pt` (chỉ JMeter + Performance Gate)
 
 ---
 

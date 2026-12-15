@@ -1,4 +1,0 @@
-java.lang.AssertionError: Dong gio phai ghi bien the duy nhat 'Mặc định', dang thay: Sữa rửa mặt CeraVe Foaming Cleanser 236ml
-CeraVe
-329.000 ₫ · 329.000 ₫
-Xóa expected [true] but found [false]

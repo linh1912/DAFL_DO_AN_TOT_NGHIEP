@@ -1,1 +1,0 @@
-java.lang.AssertionError: Loi phai dung nguyen van cau don toi thieu cua BE expected [Đơn hàng tối thiểu cần đạt 500.000đ để áp dụng mã VIP50K.] but found [Đơn hàng tối thiểu cần đạt 500,000đ để áp dụng mã VIP50K.]

@@ -1,1 +1,0 @@
-java.lang.AssertionError: Chip goi y phai dung dinh dang '🏷️ DAFL20 (-20.000đ)' expected [🏷️ DAFL20 (-20.000đ)] but found [🏷️ DAFL20 (-20.000 ₫)]

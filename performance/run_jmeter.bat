@@ -27,14 +27,14 @@ for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss
 set OUTDIR=performance\results\%TS%
 if not exist "%OUTDIR%" mkdir "%OUTDIR%"
 echo [1/2] Dang chay JMeter: %THREADS% user, ramp-up 60s, %DURATION% giay (10 phut)...
-call "%JMETER_BIN%" -n -t performance\dafl-loadtest-cart-fixed-v2.jmx -Jthreads=%THREADS% -Jduration=%DURATION% -Jrampup=60 -Jtarget_host=localhost -Jtarget_port=5000 -l "%OUTDIR%\results.jtl" -e -o "%OUTDIR%\report"
+call "%JMETER_BIN%" -n -t performance\dafl-loadtest.jmx -Jthreads=%THREADS% -Jduration=%DURATION% -Jrampup=60 -Jtarget_host=localhost -Jtarget_port=5000 -l "%OUTDIR%\results.jtl" -e -o "%OUTDIR%\report"
 if not exist "%OUTDIR%\report\index.html" (
   echo [LOI] Chay JMeter that bai. Kiem tra log o tren.
   pause
   exit /b 1
 )
 echo [2/2] Bao cao HTML:
-echo   %~dp0%OUTDIR%\report\index.html
+echo   %~dp0..\%OUTDIR%\report\index.html
 echo Quality Gate: loi nho hon hoac bang 2%%, thoi gian phan hoi trung binh nho hon hoac bang 1000ms
 start "" "%OUTDIR%\report\index.html"
 pause

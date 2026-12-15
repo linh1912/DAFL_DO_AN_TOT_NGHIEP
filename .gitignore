@@ -1,11 +1,26 @@
+# Maven & Build outputs
 target/
 **/target/
-sut/
-build-worktree/
-performance/results/
 *.log
-.idea/
-*.iml
-.tools/
+
+# Allure CLI cache & generated reports
+automation/.allure/
 allure-report/
 bao-cao/
+bao-cao-allure/
+
+# JMeter performance reports
+performance/result/
+performance/results/
+
+# External SUT & CI temporary dirs
+sut/
+build-worktree/
+.tools/
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

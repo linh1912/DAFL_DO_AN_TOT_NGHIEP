@@ -67,12 +67,10 @@ pipeline {
             }
         }
 
-        // Tách web/admin (nối tiếp, KHÔNG song song): 2 stage chạy chung 1 workspace
-        // nên chạy song song sẽ đụng nhau ở target/surefire-reports. Stage Web dọn
-        // sạch rồi chạy testng-web.xml; stage Admin chạy NỐI TIẾP, KHÔNG `mvn clean`
-        // và không xóa target/ — để target/surefire-reports giữ kết quả của CẢ 2
-        // suite cho stage 'Functional Quality Gate' phía sau kiểm tra (nếu Admin
-        // clean thì kết quả web bị xóa và Quality Gate chỉ còn thấy admin).
+        // Tách suite chạy nối tiếp (KHÔNG song song): các stage dùng chung 1 workspace
+        // nên Stage Web dọn sạch target/ rồi chạy suites/testng-web.xml; các stage
+        // tiếp theo (Admin, E2E & Security) chạy NỐI TIẾP, KHÔNG `mvn clean` để
+        // target/surefire-reports & target/allure-results giữ đủ kết quả cả 4 tầng.
         stage('Functional Regression - Web') {
             steps {
                 echo "=== Functional Regression - Web: Chạy Maven Selenium Headless, suite web (RAM Limit: 1.2GB) ==="
@@ -91,7 +89,7 @@ pipeline {
                             --cpus=1.5 \
                             -e APP_URL="http://dafl-frontend:80" \
                             markhobson/maven-chrome:jdk-17 \
-                            mvn clean test -DsuiteXmlFile=testng-web.xml || true
+                            mvn clean test -DsuiteXmlFile=suites/testng-web.xml || true
                     """
                 }
             }
@@ -143,7 +141,7 @@ pipeline {
                             -e APP_URL="http://dafl-frontend:80" \
                             -e ADMIN_APP_URL="http://dafl-admin:80" \
                             markhobson/maven-chrome:jdk-17 \
-                            mvn test -DsuiteXmlFile=testng-admin.xml || true
+                            mvn test -DsuiteXmlFile=suites/testng-admin.xml || true
                     """
                 }
             }
@@ -156,6 +154,49 @@ pipeline {
                     archiveArtifacts artifacts: "automation/target/surefire-reports/*.xml", allowEmptyArchive: true
 
                     // 3. Render Allure Test Report nếu Jenkins đã cài đặt Allure Plugin
+                    script {
+                        def allureDir = "automation/target/allure-results"
+                        if (fileExists(allureDir)) {
+                            try {
+                                allure([
+                                    includeProperties: false,
+                                    jdk: '',
+                                    properties: [],
+                                    reportBuildPolicy: 'ALWAYS',
+                                    results: [[path: allureDir]]
+                                ])
+                            } catch (Throwable err) {
+                                echo "Allure Report warning: Chưa cấu hình Allure Commandline trong Jenkins Tools. Chi tiết: ${err}"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Functional Regression - E2E & Security') {
+            steps {
+                echo "=== Functional Regression - E2E & Security: Chạy suites/testng-e2e.xml và suites/testng-security.xml ==="
+                dir("automation") {
+                    sh """
+                        docker run --rm \
+                            --name dafl-selenium-runner \
+                            --network ${DOCKER_NETWORK} \
+                            --volumes-from dafl-jenkins \
+                            -w \$(pwd) \
+                            --memory=1.2g \
+                            --cpus=1.5 \
+                            -e APP_URL="http://dafl-frontend:80" \
+                            -e ADMIN_APP_URL="http://dafl-admin:80" \
+                            markhobson/maven-chrome:jdk-17 \
+                            sh -c "mvn test -DsuiteXmlFile=suites/testng-e2e.xml; mvn test -DsuiteXmlFile=suites/testng-security.xml" || true
+                    """
+                }
+            }
+            post {
+                always {
+                    junit testResults: "automation/target/surefire-reports/*.xml", allowEmptyResults: true
+                    archiveArtifacts artifacts: "automation/target/surefire-reports/*.xml", allowEmptyArchive: true
                     script {
                         def allureDir = "automation/target/allure-results"
                         if (fileExists(allureDir)) {

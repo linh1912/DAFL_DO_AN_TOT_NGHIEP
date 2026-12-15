@@ -1,2 +1,0 @@
-java.lang.AssertionError: Phai hien dung so tien con thieu de freeship, dang thay: Thêm 40.000 ₫ để freeship
-87% expected [true] but found [false]

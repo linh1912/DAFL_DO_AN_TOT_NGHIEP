@@ -1,2 +1,0 @@
-java.lang.AssertionError: Banner phai dung nguyen van '-50.000đ' expected [✓ Đã áp dụng mã VIP50K: -50.000đ] but found [✓ Đã áp dụng mã VIP50K: -50.000 ₫
-Bỏ chọn]

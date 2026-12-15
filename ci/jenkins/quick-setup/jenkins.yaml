@@ -30,7 +30,7 @@ jobs:
             scm {
               git {
                 remote {
-                  url('https://github.com/xuanlepham/DAFL_DO_AN_TOT_NGHIEP.git')
+                  url('https://github.com/linh1912/DAFL_DO_AN_TOT_NGHIEP.git')
                 }
                 branch('*/main')
               }
@@ -51,12 +51,12 @@ jobs:
             scm {
               git {
                 remote {
-                  url('https://github.com/xuanlepham/DAFL_DO_AN_TOT_NGHIEP.git')
+                  url('https://github.com/linh1912/DAFL_DO_AN_TOT_NGHIEP.git')
                 }
                 branch('*/main')
               }
             }
-            scriptPath('Jenkinsfile.auto')
+            scriptPath('ci/jenkins/pipelines/Jenkinsfile.auto')
             lightweight(true)
           }
         }
@@ -72,12 +72,12 @@ jobs:
             scm {
               git {
                 remote {
-                  url('https://github.com/xuanlepham/DAFL_DO_AN_TOT_NGHIEP.git')
+                  url('https://github.com/linh1912/DAFL_DO_AN_TOT_NGHIEP.git')
                 }
                 branch('*/main')
               }
             }
-            scriptPath('Jenkinsfile.pt')
+            scriptPath('ci/jenkins/pipelines/Jenkinsfile.pt')
             lightweight(true)
           }
         }

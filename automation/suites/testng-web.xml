@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="DAFL Web Regression — Cửa hàng (Web Storefront)" verbose="1">
+    <parameter name="browser" value="chrome"/>
+    <listeners>
+        <listener class-name="vn.dafl.reportConfig.AllureTestListener"/>
+    </listeners>
+    <test name="2. Web Storefront — Các phân hệ nghiệp vụ">
+        <classes>
+            <class name="vn.dafl.tests.web.auth.RegisterTest"/>
+            <class name="vn.dafl.tests.web.auth.LoginForgotPasswordTest"/>
+            <class name="vn.dafl.tests.web.account.ProfileAddressTest"/>
+            <class name="vn.dafl.tests.web.account.MembershipPointsTest"/>
+            <class name="vn.dafl.tests.web.catalog.ProductListFilterTest"/>
+            <class name="vn.dafl.tests.web.catalog.ProductDetailReviewTest"/>
+            <class name="vn.dafl.tests.web.shopping.CartVoucherTest"/>
+            <class name="vn.dafl.tests.web.shopping.CheckoutOrderTest"/>
+            <class name="vn.dafl.tests.web.shopping.OrderHistoryCancelTest"/>
+            <class name="vn.dafl.tests.web.storefront.HomeCarouselNavTest"/>
+            <class name="vn.dafl.tests.web.storefront.NotificationTheme404FooterTest"/>
+        </classes>
+    </test>
+</suite>

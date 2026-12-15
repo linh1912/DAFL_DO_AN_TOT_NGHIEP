@@ -1,1 +1,0 @@
-java.lang.AssertionError: Ghi chu 201 ky tu phai bao loi shipping-note-error expected [true] but found [false]
