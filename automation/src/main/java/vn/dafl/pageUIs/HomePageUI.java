@@ -6,6 +6,7 @@ public class HomePageUI {
 
     public static final String HEADER = "css=[data-testid='header']";
     public static final String BRAND_LOGO = "css=[data-testid='brand-logo']";
+    public static final String NAV_LINK_PRODUCTS = "css=[data-testid='nav-link-products']";
     public static final String SEARCH_INPUT = "css=[data-testid='search-input']";
     public static final String SEARCH_CLEAR_BTN = "css=[data-testid='search-clear-btn']";
     public static final String THEME_TOGGLE_BTN = "css=[data-testid='theme-toggle-btn']";

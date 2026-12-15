@@ -10,11 +10,19 @@ import java.util.List;
 /** Page Object cho Header (dung chung tren moi trang) + thanh danh muc. */
 public class HomePageObject extends BasePage {
 
-    /** Cho trang chu tai xong: header, nut tai khoan va thanh danh muc da hien thi. */
+    /** Cho trang chu tai xong: header, nut tai khoan va khu vuc san pham chinh da hien thi. */
     public void waitForHomePageLoaded() {
         waitForElementVisible(HomePageUI.HEADER);
         waitForElementVisible(HomePageUI.ACCOUNT_TOGGLE_BTN);
-        waitForElementVisible(HomePageUI.CATEGORIES_BAR);
+        waitForElementVisible(HomePageUI.PRODUCTS_SECTION);
+    }
+
+    /** Thanh danh muc pill (categories-bar) hien nam o trang /products: tu mo khi can loc theo pill. */
+    private void ensureCategoriesBarVisible() {
+        if (!isElementDisplayed(HomePageUI.CATEGORIES_BAR) && isElementDisplayed(HomePageUI.NAV_LINK_PRODUCTS)) {
+            clickToElement(HomePageUI.NAV_LINK_PRODUCTS);
+            waitForElementVisible(HomePageUI.CATEGORIES_BAR);
+        }
     }
 
     /** Chi bam nut tai khoan khi menu dang DONG - bam luc menu dang mo se dong menu lai. */
@@ -158,6 +166,7 @@ public class HomePageObject extends BasePage {
     }
 
     public String getFirstCategoryId() {
+        ensureCategoriesBarVisible();
         List<WebElement> pills = getListWebElements(HomePageUI.ANY_CATEGORY_PILL);
         for (WebElement pill : pills) {
             String testId = pill.getAttribute("data-testid");
@@ -169,6 +178,7 @@ public class HomePageObject extends BasePage {
     }
 
     public void selectCategoryByIndex(int index) {
+        ensureCategoriesBarVisible();
         List<WebElement> pills = getListWebElements(HomePageUI.ANY_CATEGORY_PILL);
         int count = 0;
         for (WebElement pill : pills) {
@@ -186,11 +196,13 @@ public class HomePageObject extends BasePage {
     }
 
     public void selectCategory(String categoryId) {
+        ensureCategoriesBarVisible();
         clickToElement(HomePageUI.DYNAMIC_CATEGORY_PILL, categoryId);
         sleepInSecond(2);
     }
 
     public void selectAllCategories() {
+        ensureCategoriesBarVisible();
         clickToElement(HomePageUI.CATEGORY_PILL_ALL);
         sleepInSecond(2);
     }

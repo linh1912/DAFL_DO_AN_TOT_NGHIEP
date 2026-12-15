@@ -7,9 +7,18 @@ echo   Target SUT: http://localhost:3000 (can SUT dang chay) - 11 lop web
 echo ========================================================
 cd /d "%~dp0.."
 
-rem ===== Buoc 0: Xac dinh JAVA_HOME (bat buoc la JDK, co javac) =====
+rem ===== Buoc 0: Xac dinh JAVA_HOME (bat buoc la JDK 17+, co javac) =====
 call :VALIDATE_JAVA_HOME
 if not errorlevel 1 goto JAVA_OK
+for %%V in ("Java" "Eclipse Adoptium" "Microsoft" "BellSoft" "Amazon Corretto" "Zulu") do (
+    for %%P in ("jdk-21*" "jdk-17*") do (
+        for /d %%D in ("C:\Program Files\%%~V\%%~P") do (
+            set "JAVA_HOME=%%D"
+            call :VALIDATE_JAVA_HOME
+            if not errorlevel 1 goto JAVA_OK
+        )
+    )
+)
 for %%V in ("Eclipse Adoptium" "Java" "Microsoft" "BellSoft" "Amazon Corretto" "Zulu") do (
     for /d %%D in ("C:\Program Files\%%~V\jdk*") do (
         set "JAVA_HOME=%%D"
@@ -52,5 +61,10 @@ exit /b 0
 
 :VALIDATE_JAVA_HOME
 if not defined JAVA_HOME exit /b 1
-if exist "%JAVA_HOME%\bin\java.exe" if exist "%JAVA_HOME%\bin\javac.exe" exit /b 0
-exit /b 1
+if not exist "%JAVA_HOME%\bin\java.exe" exit /b 1
+if not exist "%JAVA_HOME%\bin\javac.exe" exit /b 1
+if exist "%JAVA_HOME%\release" (
+    findstr /R /C:"JAVA_VERSION=\"1[7-9]" /C:"JAVA_VERSION=\"2[0-9]" "%JAVA_HOME%\release" >nul 2>nul
+    if errorlevel 1 exit /b 1
+)
+exit /b 0
